@@ -1,0 +1,60 @@
+public static void Main(string[] args)
+{
+
+    LinkedList list = new LinkedList();
+
+    list.Head = new Node(10);
+    list.Head.Next = new Node(20);
+    list.Head.Next.Next = new Node(30);
+    list.Head.Next.Next.Next = new Node(40);
+
+    int result = list.GetFromEndNth(3);
+    Console.WriteLine($"Nth node from the end: {result}");
+
+
+
+}
+
+class Node
+{
+    public int Data;
+    public Node Next;
+
+    public Node(int data)
+    {
+        Data = data;
+        Next = null;
+    }
+}
+
+
+
+class LinkedList
+{
+    public Node Head;
+
+     public int GetFromEndNth(int n)
+    {
+        if (Head == null || n <= 0)
+            throw new ArgumentException("Invalid position");
+
+        Node fast = Head;
+        Node slow = Head;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (fast == null)
+                throw new ArgumentException("Position exceeds list length");
+
+            fast = fast.Next;
+        }
+
+        while (fast != null)
+        {
+            fast = fast.Next;
+            slow = slow.Next;
+        }
+
+        return slow.Data;
+    }
+}

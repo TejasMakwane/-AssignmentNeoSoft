@@ -1,0 +1,15 @@
+public static void Main(string[] args)
+    {
+        int A = 10;
+        int B = 20;
+
+        string result = GreaterNumber(A, B);
+        Console.WriteLine(result);
+    }
+
+    public static string GreaterNumber(int A, int B)
+    {
+        string[] resultValue = { "B is greater", "A is greater" };
+        return resultValue [Convert.ToInt32(A > B)];
+    }
+

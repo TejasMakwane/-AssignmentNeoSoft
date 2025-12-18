@@ -1,0 +1,32 @@
+Customer -> Table 
+
+CustomerId (PK)
+Name
+Email
+Phone
+Address
+
+
+Product —Table
+
+ProductId (PK)
+ProductName     
+Description
+Price
+
+Order — Table
+
+OrderId (PK)
+CustomerId (FK)
+SalesRepId (FK)
+OrderDate
+TotalAmount
+Status
+
+ItemOrder – Table
+
+ItemOrderId (PK)
+OrderId (FK)
+ProductId (FK)
+Quantity
+Price

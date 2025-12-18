@@ -1,0 +1,6 @@
+ var list1 = new List<string> {"mango", "banana", "orange", "banana"}
+ var list2 = new List<string> {"apple", "mango", "watermelon"}
+	
+var result = list1.Concat.(list2).GroupBy(c=>c).where(v=>v.Count()==1).Select(b=>b.Key).ToList();
+
+ Console.WriteLine(string.Join(", ", result));
